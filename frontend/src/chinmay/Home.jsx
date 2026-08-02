@@ -1,310 +1,237 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { 
-  ArrowLeft, 
-  MessageSquare, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Cpu, 
-  Layers, 
-  Info,
-  ExternalLink,
-  Share2,
-  Sparkles
+  ArrowLeft, ShieldCheck, CheckCircle2, Cpu, 
+  Share2, Sparkles, Fingerprint, Globe, Calendar, 
+  AlertCircle, ShieldAlert 
 } from 'lucide-react';
 
 const Home = () => {
   const navigate = useNavigate();
+  const { id } = useParams();
   const [activeTab, setActiveTab] = useState('specs');
-  const [isHovered, setIsHovered] = useState(false);
+  const [mainImage, setMainImage] = useState(0);
 
-  const product = {
-    id: "quantum-bottle-v2",
-    name: "Quantum Ultra-Hydrate Smart Bottle",
-    brand: "ScanMe Labs",
-    price: "$45.00",
-    mrp: "$60.00",
-    image: "https://images.unsplash.com/photo-1602143399827-7211ec3ad93e?auto=format&fit=crop&q=80&w=800",
-    description: "The next generation of hydration. This smart bottle utilizes aerospace-grade titanium and a verified bio-sensor to track water purity in real-time.",
+  // OPEN SOURCE PERMISSIVE LINKS (These will definitely load)
+  const productImages = [
+    "https://images.openfoodfacts.org/images/products/890/105/800/0100/front_en.618.400.jpg", // Maggi Front
+    "https://images.openfoodfacts.org/images/products/890/105/800/0100/nutrition_en.138.400.jpg" // Maggi Back (Nutrition)
+  ];
+
+  const productData = {
+    id: id || "maggi-masala",
+    name: "Maggi 2-Minute Masala Noodles",
+    brand: "Nestlé",
+    price: "₹14.00",
+    mrp: "₹15.00",
+    description: "Maggi 2-Minute Masala Noodles are an instant noodles brand manufactured by Nestlé. The brand is popular in India and South Africa. Every pack is verified for quality and food safety standards.",
+    core: [
+      { label: "Verification ID", value: "FD-MAG-2025-IN", icon: <Fingerprint size={14}/> },
+      { label: "Auth Status", value: "Verified Authentic", icon: <CheckCircle2 size={14}/> },
+      { label: "Batch Number", value: "B-22091-DEL", icon: <AlertCircle size={14}/> },
+      { label: "Origin", value: "India / Regional Hub", icon: <Globe size={14}/> },
+      { label: "Mfg Date", value: "Jan 05, 2025", icon: <Calendar size={14}/> }
+    ],
     specs: [
-      { label: "Material", value: "Bio-Titanium" },
-      { label: "BPA Content", value: "0% Verified" },
-      { label: "Battery", value: "30 Days" },
-      { label: "Weight", value: "240g" }
+      { key: "Net Weight", val: "70g" },
+      { key: "Total Calories", val: "310 kcal" },
+      { key: "Protein", val: "6g" },
+      { key: "Allergen Info", val: "Wheat, Soy" },
+      { key: "Shelf Life", val: "9 Months" }
     ]
   };
 
   return (
     <div style={styles.page}>
-      {/* --- PREMIUM GLASS NAVBAR --- */}
+      {/* --- NAVBAR --- */}
       <nav style={styles.navbar}>
-        <button onClick={() => navigate(-1)} style={styles.backBtn}>
-          <ArrowLeft size={22} color="#94a3b8" />
-        </button>
-        <div style={styles.navBrand}>
-          <div style={styles.logoSquare}><ShieldCheck size={16} color="white" /></div>
-          <span style={styles.logoText}>SCANME <span style={{color: '#3b82f6'}}>PRO</span></span>
+        <div style={styles.navInner}>
+          <button onClick={() => navigate(-1)} style={styles.iconBtn}>
+            <ArrowLeft size={22} color="#0f172a" /> 
+          </button>
+          <div style={styles.navBrand}>
+            <div style={styles.logoSquare}><ShieldCheck size={16} color="white" /></div>
+            <span style={styles.logoText}>SCANME <span style={{color: '#ff6b00'}}>PRO</span></span>
+          </div>
+          <button style={styles.iconBtn}><Share2 size={20} color="#0f172a" /></button>
         </div>
-        <button style={styles.backBtn}><Share2 size={20} color="#94a3b8" /></button>
       </nav>
 
       <main style={styles.container}>
-        
-        {/* --- INTERACTIVE HERO SECTION --- */}
-        <section style={styles.heroSection}>
-          <div style={styles.imageWrapper}>
-            <div style={styles.imageGlow}></div>
-            <img src={product.image} alt={product.name} style={styles.productImg} />
-            <div style={styles.scanLine}></div> {/* Visual effect */}
-          </div>
-
-          <div style={styles.mainMeta}>
-            <div style={styles.badge}>
-              <Sparkles size={12} color="#3b82f6" /> 
-              <span>VERIFIED INTELLIGENCE</span>
-            </div>
-            <h1 style={styles.title}>{product.name}</h1>
-            <p style={styles.brand}>{product.brand} • v2.4 Enterprise</p>
-            
-            <div style={styles.priceContainer}>
-              <span style={styles.price}>{product.price}</span>
-              <span style={styles.mrp}>{product.mrp}</span>
-              <span style={styles.discount}>25% OFF</span>
-            </div>
-          </div>
-        </section>
-
-        {/* --- INTERACTIVE TABS --- */}
-        <section style={styles.tabSection}>
-          <div style={styles.tabHeader}>
-            {['specs', 'details', 'auth'].map((tab) => (
-              <button 
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                style={{
-                  ...styles.tabLink,
-                  color: activeTab === tab ? '#3b82f6' : '#94a3b8',
-                  borderBottom: activeTab === tab ? '2px solid #3b82f6' : '2px solid transparent'
-                }}
-              >
-                {tab.toUpperCase()}
-              </button>
-            ))}
-          </div>
-
-          <div style={styles.tabContent}>
-            {activeTab === 'specs' && (
-              <div style={styles.grid}>
-                {product.specs.map((s, i) => (
-                  <div key={i} style={styles.specCard}>
-                    <span style={styles.specLabel}>{s.label}</span>
-                    <span style={styles.specValue}>{s.value}</span>
+        <div style={styles.landscapeGrid}>
+          
+          {/* LEFT: GALLERY */}
+          <section style={styles.stickyLeft}>
+            <div style={styles.galleryWrapper}>
+              <div style={styles.mainImageCard}>
+                <img src={productImages[mainImage]} alt="Maggi View" style={styles.mainImg} />
+                <div style={styles.scanLine}></div>
+              </div>
+              
+              {/* SQUARE SIDE BY SIDE THUMBNAILS */}
+              <div style={styles.thumbnailRow}>
+                {productImages.map((img, index) => (
+                  <div 
+                    key={index} 
+                    onClick={() => setMainImage(index)}
+                    style={{
+                      ...styles.thumbCard,
+                      border: mainImage === index ? '2.5px solid #ff6b00' : '1.5px solid #e2e8f0',
+                    }}
+                  >
+                    <img src={img} alt="Thumbnail" style={styles.thumbImg} />
                   </div>
                 ))}
               </div>
-            )}
-            {activeTab === 'details' && (
-              <p style={styles.descriptionText}>{product.description}</p>
-            )}
-            {activeTab === 'auth' && (
-              <div style={styles.authCard}>
-                <CheckCircle2 color="#10b981" size={24} />
-                <div style={{marginLeft: '12px'}}>
-                  <p style={{fontWeight: '700', margin: 0}}>Manufacturer Verified</p>
-                  <p style={{fontSize: '12px', color: '#94a3b8', margin: 0}}>ID: SM-8829-QX-2025</p>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
+              <p style={styles.inspectionText}>FRONT / BACK INSPECTION</p>
+            </div>
+          </section>
 
-        <footer style={styles.footer}>
-          <div style={styles.footerLine}></div>
-          <p>© 2025 ScanMe Labs • Product Intelligence Protocol</p>
-        </footer>
+          {/* RIGHT: CONTENT */}
+          <section style={styles.rightContent}>
+            <header style={styles.headerArea}>
+              <div style={styles.verifiedBadge}>
+                <Sparkles size={12} style={{marginRight: 6}} /> VERIFIED FOOD INTELLIGENCE
+              </div>
+              <h1 style={styles.title}>{productData.name}</h1>
+              <div style={styles.priceRow}>
+                <span style={styles.price}>{productData.price}</span>
+                <span style={styles.mrp}>{productData.mrp}</span>
+                <span style={styles.statusLabel}>MATCHED</span>
+              </div>
+            </header>
+
+            <div style={styles.tabsContainer}>
+              <div style={styles.tabHeader}>
+                {['specs', 'details'].map(t => (
+                  <button key={t} onClick={() => setActiveTab(t)} style={{
+                    ...styles.tabLink,
+                    color: activeTab === t ? '#ff6b00' : '#94a3b8',
+                    borderBottom: activeTab === t ? '3px solid #ff6b00' : '3px solid transparent'
+                  }}>{t.toUpperCase()}</button>
+                ))}
+              </div>
+
+              <div style={styles.tabBody}>
+                {activeTab === 'specs' && (
+                  <div style={styles.tableEngine}>
+                    <div style={styles.intelTable}>
+                      <div style={styles.tableHead}>NUTRITIONAL SPECIFICATIONS</div>
+                      {productData.specs.map((s, i) => (
+                        <div key={i} style={{...styles.tableRow, backgroundColor: i % 2 === 0 ? '#f8fafc' : '#ffffff'}}>
+                          <span style={styles.tableKey}>{s.key}</span>
+                          <span style={{...styles.tableVal, color: '#ff6b00', fontWeight: '900'}}>{s.val}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'details' && (
+                   <div style={styles.tableEngine}>
+                     <p style={styles.descText}>{productData.description}</p>
+                     <div style={styles.intelTable}>
+                        <div style={styles.tableHead}>MANUFACTURER IDENTITY DATA</div>
+                        {productData.core.map((item, i) => (
+                          <div key={i} style={styles.tableRow}>
+                            <span style={styles.tableKey}>{item.icon} {item.label}</span>
+                            <span style={styles.tableVal}>{item.value} <CheckCircle2 size={12} color="#10b981" /></span>
+                          </div>
+                        ))}
+                     </div>
+                   </div>
+                )}
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
 
-      {/* --- THE FLOATING AI ACTION BAR --- */}
+      {/* --- COMMAND DOCK (LOWERED TO PREVENT OVERLAP) --- */}
       <div style={styles.floatingBar}>
-        <div style={styles.floatingContent}>
-          <div style={{display: 'flex', flexDirection: 'column'}}>
-            <span style={styles.floatPrice}>{product.price}</span>
-            <span style={styles.floatTax}>Inc. all taxes</span>
-          </div>
-          
-          <button 
-            style={{
-              ...styles.aiButton,
-              transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
-              boxShadow: isHovered ? '0 10px 20px rgba(59, 130, 246, 0.4)' : '0 4px 12px rgba(0,0,0,0.5)'
-            }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onClick={() => navigate(`/chat/${product.id}`)}
-          >
-            <div style={styles.aiIcon}><Cpu size={18} color="white" /></div>
-            CONSULT PRODUCT AI
-          </button>
+        <div style={styles.barInner}>
+           <div style={styles.priceSection}>
+              <span style={styles.barLabel}>TOTAL PRICE</span>
+              <span style={styles.barValue}>{productData.price}</span>
+           </div>
+           <button onClick={() => navigate(`/chat/${productData.id}`)} style={styles.aiButton}>
+             <Cpu size={18} /> ASK PRODUCT AI
+           </button>
         </div>
       </div>
     </div>
   );
 };
 
-// --- MODERN THEME STYLES ---
 const styles = {
-  page: {
-    backgroundColor: '#0f172a', // Midnight Navy/Black
-    color: '#f8fafc',
-    minHeight: '100vh',
-    fontFamily: "'Inter', sans-serif",
-    paddingBottom: '120px'
-  },
-  navbar: {
-    position: 'sticky',
-    top: 0,
-    zIndex: 100,
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '16px 24px',
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
-    backdropFilter: 'blur(12px)',
-    borderBottom: '1px solid rgba(255,255,255,0.05)'
-  },
-  backBtn: { background: 'none', border: 'none', cursor: 'pointer' },
-  logoSquare: { backgroundColor: '#3b82f6', padding: '6px', borderRadius: '8px' },
-  navBrand: { display: 'flex', alignItems: 'center', gap: '10px' },
-  logoText: { fontWeight: '900', fontSize: '18px', letterSpacing: '1px' },
-  
-  container: { maxWidth: '600px', margin: '0 auto' },
-  
-  heroSection: { padding: '24px', textAlign: 'center' },
-  imageWrapper: { 
-    position: 'relative', 
-    backgroundColor: '#1e293b', 
-    borderRadius: '32px', 
-    padding: '40px',
-    marginBottom: '24px',
-    border: '1px solid rgba(255,255,255,0.05)',
-    overflow: 'hidden'
-  },
-  imageGlow: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: '200px',
-    height: '200px',
-    backgroundColor: '#3b82f6',
-    filter: 'blur(100px)',
-    opacity: 0.2
-  },
-  productImg: { width: '100%', maxHeight: '300px', objectFit: 'contain', zIndex: 2, position: 'relative' },
-  scanLine: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: '2px',
-    background: 'linear-gradient(to right, transparent, #3b82f6, transparent)',
-    animation: 'scan 3s linear infinite',
-    zIndex: 3
-  },
+  page: { backgroundColor: '#ffffff', minHeight: '100vh', color: '#0f172a', fontFamily: "'Inter', sans-serif" },
+  navbar: { position: 'fixed', top: 0, width: '100%', zIndex: 5000, backgroundColor: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #e2e8f0' },
+  navInner: { maxWidth: '1200px', margin: '0 auto', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+ iconBtn: { 
+  background: '#ffffff', // Pure white background
+  border: '1px solid #d1d5db', // Darker, more visible border
+  padding: '10px', 
+  borderRadius: '12px', 
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  boxShadow: '0 2px 4px rgba(0,0,0,0.05)', // Subtle shadow to make it pop
+  transition: 'all 0.2s ease'
+},
+  navBrand: { display: 'flex', alignItems: 'center', gap: '8px' },
+  logoSquare: { background: '#ff6b00', padding: '6px', borderRadius: '8px' },
+  logoText: { fontWeight: '900', fontSize: '18px', color: '#0f172a' },
 
-  mainMeta: { textAlign: 'left' },
-  badge: { 
-    display: 'inline-flex', 
-    alignItems: 'center', 
-    gap: '6px', 
-    backgroundColor: 'rgba(59, 130, 246, 0.1)', 
-    padding: '4px 12px', 
-    borderRadius: '20px', 
-    fontSize: '10px', 
-    fontWeight: '800', 
-    color: '#3b82f6',
-    border: '1px solid rgba(59, 130, 246, 0.2)'
-  },
-  title: { fontSize: '28px', fontWeight: '900', margin: '12px 0 4px 0', letterSpacing: '-0.5px' },
-  brand: { color: '#94a3b8', fontSize: '14px', fontWeight: '500' },
-  
-  priceContainer: { display: 'flex', alignItems: 'baseline', gap: '12px', marginTop: '16px' },
-  price: { fontSize: '32px', fontWeight: '900', color: '#fff' },
-  mrp: { fontSize: '16px', color: '#64748b', textDecoration: 'line-through' },
-  discount: { color: '#10b981', fontWeight: '800', fontSize: '12px' },
+  // ADDED BOTTOM PADDING TO PREVENT BAR OVERLAP
+  container: { maxWidth: '1250px', margin: '100px auto 0 auto', padding: '20px 24px', paddingBottom: '200px' },
+  landscapeGrid: { display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '60px', alignItems: 'start' },
 
-  tabSection: { padding: '24px' },
-  tabHeader: { display: 'flex', gap: '24px', borderBottom: '1px solid #1e293b', marginBottom: '20px' },
-  tabLink: { 
-    background: 'none', 
-    border: 'none', 
-    paddingBottom: '12px', 
-    fontSize: '12px', 
-    fontWeight: '800', 
-    cursor: 'pointer',
-    transition: 'all 0.3s' 
-  },
+  stickyLeft: { position: 'sticky', top: '120px' },
+  galleryWrapper: { display: 'flex', flexDirection: 'column', gap: '20px' },
+  mainImageCard: { position: 'relative', backgroundColor: '#f8fafc', borderRadius: '40px', height: '550px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', justifyContent: 'center', alignItems: 'center' },
+  mainImg: { width: '85%', height: '85%', objectFit: 'contain' },
   
-  grid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' },
-  specCard: { backgroundColor: '#1e293b', padding: '16px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.03)' },
-  specLabel: { display: 'block', fontSize: '10px', color: '#94a3b8', fontWeight: '700', marginBottom: '4px' },
-  specValue: { fontSize: '15px', fontWeight: '800' },
+  // CLEANER THUMBNAIL GRID
+  thumbnailGrid: { display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px' },
+  thumbCard: { height: '70px', borderRadius: '12px', overflow: 'hidden', cursor: 'pointer', background: '#f8fafc', transition: 'all 0.2s' },
+  thumbImg: { width: '100%', height: '100%', objectFit: 'cover' },
   
-  descriptionText: { color: '#94a3b8', lineHeight: '1.7', fontSize: '14px' },
-  authCard: { 
-    display: 'flex', 
-    alignItems: 'center', 
-    padding: '20px', 
-    backgroundColor: '#0f172a', 
-    borderRadius: '16px', 
-    border: '1px solid #10b981' 
-  },
+  scanLine: { position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: '#ff6b00', boxShadow: '0 0 15px #ff6b00', animation: 'scan 4s linear infinite' },
+  inspectionText: { textAlign: 'center', fontSize: '10px', fontWeight: '900', color: '#ff6b00', letterSpacing: '2px' },
 
-  footer: { padding: '40px 24px', textAlign: 'center' },
-  footerLine: { height: '1px', backgroundColor: '#1e293b', marginBottom: '20px' },
+  rightContent: { display: 'flex', flexDirection: 'column' },
+  headerArea: { marginBottom: '32px' },
+  verifiedBadge: { display: 'inline-flex', background: '#ecfdf5', color: '#059669', padding: '6px 14px', borderRadius: '100px', fontSize: '11px', fontWeight: '800' },
+  title: { fontSize: '46px', fontWeight: '950', color: '#0f172a', margin: '16px 0', letterSpacing: '-2px', lineHeight: '1.05' },
+  brandSubtitle: { fontSize: '16px', color: '#64748b', fontWeight: '500' },
+  priceRow: { display: 'flex', alignItems: 'center', gap: '15px', marginTop: '20px' },
+  price: { fontSize: '38px', fontWeight: '900', color: '#0f172a' },
+  mrp: { color: '#94a3b8', textDecoration: 'line-through', fontSize: '18px' },
+  discountLabel: { color: '#ff6b00', fontSize: '12px', fontWeight: '950', borderLeft: '2px solid #e2e8f0', paddingLeft: '15px', letterSpacing: '1px' },
 
-  floatingBar: {
-    position: 'fixed',
-    bottom: '24px',
-    left: '24px',
-    right: '24px',
-    zIndex: 200
-  },
-  floatingContent: {
-    backgroundColor: 'rgba(30, 41, 59, 0.8)',
-    backdropFilter: 'blur(20px)',
-    padding: '16px 24px',
-    borderRadius: '24px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    border: '1px solid rgba(255,255,255,0.1)',
-    boxShadow: '0 20px 40px rgba(0,0,0,0.4)'
-  },
-  floatPrice: { fontSize: '20px', fontWeight: '900' },
-  floatTax: { fontSize: '10px', color: '#94a3b8' },
-  
-  aiButton: {
-    backgroundColor: '#3b82f6',
-    color: '#fff',
-    border: 'none',
-    padding: '14px 24px',
-    borderRadius: '16px',
-    fontWeight: '800',
-    fontSize: '13px',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease'
-  },
-  aiIcon: { backgroundColor: 'rgba(255,255,255,0.2)', padding: '4px', borderRadius: '6px', display: 'flex' }
+  tabsContainer: { background: 'white', border: '1px solid #e2e8f0', borderRadius: '32px', overflow: 'hidden', marginTop: '10px' },
+  tabHeader: { display: 'flex', gap: '30px', padding: '0 24px', borderBottom: '1px solid #f1f5f9' },
+  tabLink: { background: 'none', border: 'none', padding: '24px 0', fontSize: '12px', fontWeight: '900', cursor: 'pointer' },
+  tabBody: { padding: '32px' },
+
+  tableEngine: { display: 'flex', flexDirection: 'column', gap: '30px' },
+  intelTable: { border: '1px solid #e2e8f0', borderRadius: '16px', overflow: 'hidden' },
+  tableHead: { background: '#0f172a', color: '#ffffff', padding: '12px 20px', fontSize: '10px', fontWeight: '900', letterSpacing: '1px' },
+  tableRow: { display: 'flex', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid #f1f5f9' },
+  tableKey: { fontSize: '13px', color: '#64748b', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' },
+  tableVal: { fontSize: '13px', fontWeight: '700', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' },
+  accuracyNote: { fontSize: '11px', color: '#64748b', fontStyle: 'italic', display: 'flex', alignItems: 'center' },
+  descText: { lineHeight: '1.8', color: '#475569', fontSize: '15px' },
+
+  // LOWERED FIXED DOCK
+  floatingBar: { position: 'fixed', bottom: '20px', left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 4000 },
+  barInner: { width: '90%', maxWidth: '850px', backgroundColor: '#0f172a', padding: '12px 24px', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' },
+  priceSection: { display: 'flex', flexDirection: 'column' },
+  barLabel: { fontSize: '9px', fontWeight: '900', color: '#94a3b8' },
+  barValue: { fontSize: '24px', fontWeight: '900', color: '#ffffff' },
+  barDivider: { width: '1px', height: '40px', background: '#334155', margin: '0 10px' },
+  aiButton: { background: 'linear-gradient(135deg, #ff6b00, #ea580c)', color: 'white', border: 'none', padding: '16px 36px', borderRadius: '16px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 10px 20px rgba(255, 107, 0, 0.2)' }
 };
-
-// Add this to your Global CSS or index.css for the scan animation
-// @keyframes scan {
-//   0% { top: 0% }
-//   100% { top: 100% }
-// }
 
 export default Home;

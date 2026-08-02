@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './chinmay/Home'; 
 import Chat from './chinmay/chat'; 
 
@@ -7,15 +7,17 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* This matches http://localhost:5174/ */}
+        {/* 1. If someone just goes to the main URL, show the product page with a default ID */}
         <Route path="/" element={<Home />} />
 
-        {/* This matches http://localhost:5174/chat/any-id-here */}
-        {/* Make sure the path starts with /chat/ */}
+        {/* 2. This is the main link for the QR Code (The 3D Product Page) */}
+        <Route path="/product/:id" element={<Home />} />
+
+        {/* 3. This is the AI Chat page */}
         <Route path="/chat/:id" element={<Chat />} />
-        
-        {/* Optional: if you still want the product page link to work */}
-        <Route path="/product/:id" element={<Chat />} /> 
+
+        {/* 4. Redirect any broken links back to home */}
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </Router>
   );
